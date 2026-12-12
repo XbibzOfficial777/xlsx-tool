@@ -11,7 +11,7 @@ homepage = "https://github.com/XbibzOfficial777/xlsx-tool"
 keywords = ["excel", "xlsx", "spreadsheet", "ai-agent", "data-cleaning"]
 categories = ["command-line-utilities", "data-structures"]
 [dependencies]
-calamine = { version = "0.30", features = ["dates"] }
+calamine = { version = "0.35", features = ["dates"] }
 umya-spreadsheet = {version="2.3", default-features=false}
 chrono = {version = "0.4", features = ["serde"]}
 serde = {version = "1", features = ["derive"]}
@@ -21,8 +21,8 @@ thiserror = "2"
 tempfile = "3"
 tokio = {version="1", features=["rt-multi-thread","time","macros","process","io-util"]}
 reqwest = {version="0.12", default-features=false, features=["json","stream","rustls-tls-native-roots"]}
-rusqlite = {version="0.32", features=["bundled"]}
-schemars = "0.8"
+rusqlite = {version="0.40", features=["bundled"]}
+schemars = "1.2"
 uuid = {version="1", features=["v4"]}
 csv = "1"
 async-trait = "0.1"
@@ -36,7 +36,7 @@ crate-type=["rlib","cdylib"]
 ffi=["dep:uniffi"]
 bindgen=["ffi","uniffi/cli"]
 [dependencies.uniffi]
-version="0.28"
+version="0.33"
 optional=true
 [[bin]]
 name="uniffi-bindgen"

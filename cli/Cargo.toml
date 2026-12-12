@@ -16,11 +16,11 @@ path = "src/main.rs"
 [dependencies]
 xlsxrefine-core = {path="../core"}
 clap = {version="4",features=["derive","env"]}
-toml="0.8"
+toml="1.1"
 serde={version="1",features=["derive"]}
 serde_json="1"
 tempfile="3"
 tokio={version="1",features=["macros","rt-multi-thread"]}
-rusqlite={version="0.32",features=["bundled"]}
-comfy-table="7"
-dialoguer="0.11"
+rusqlite={version="0.40",features=["bundled"]}
+comfy-table="8"
+dialoguer="0.12"
