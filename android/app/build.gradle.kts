@@ -16,5 +16,5 @@ dependencies {
     implementation(libs.icons)
     implementation(libs.navigation)
     implementation(libs.crypto)
-    implementation("net.java.dev.jna:jna:5.15.0@aar")
+    implementation("net.java.dev.jna:jna:5.19.1@aar")
 }
