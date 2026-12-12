@@ -11,7 +11,7 @@ homepage = "https://github.com/XbibzOfficial777/xlsx-tool"
 keywords = ["excel", "xlsx", "spreadsheet", "ai-agent", "data-cleaning"]
 categories = ["command-line-utilities", "data-structures"]
 [dependencies]
-calamine = { version = "0.26", features = ["dates"] }
+calamine = { version = "0.30", features = ["dates"] }
 umya-spreadsheet = {version="~2.1", default-features=false}
 chrono = {version = "0.4", features = ["serde"]}
 serde = {version = "1", features = ["derive"]}
