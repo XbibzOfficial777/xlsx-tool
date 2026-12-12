@@ -46,7 +46,7 @@ Most spreadsheet cleaners ask an LLM to rewrite your table as text. That is how 
 
 ### Inspect a workbook (no API key needed)
 
-Build from source with Rust 1.78 or newer:
+Build from source with Rust 1.85 or newer:
 
 ```bash
 git clone https://github.com/XbibzOfficial777/xlsx-tool.git

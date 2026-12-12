@@ -2,7 +2,7 @@
 name = "xlsxrefine-core"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.78"
+rust-version = "1.85"
 description = "Shared Rust core for XlsxRefine AI: workbook profiler, deterministic cleanup engine, AI agent, and token analytics"
 license = "MIT"
 authors = ["Xbibz Official"]
@@ -11,7 +11,7 @@ homepage = "https://github.com/XbibzOfficial777/xlsx-tool"
 keywords = ["excel", "xlsx", "spreadsheet", "ai-agent", "data-cleaning"]
 categories = ["command-line-utilities", "data-structures"]
 [dependencies]
-calamine = { version = "0.26", features = ["dates"] }
+calamine = { version = "0.30", features = ["dates"] }
 umya-spreadsheet = {version="~2.1", default-features=false}
 chrono = {version = "0.4", features = ["serde"]}
 serde = {version = "1", features = ["derive"]}

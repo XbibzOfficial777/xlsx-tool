@@ -2,7 +2,7 @@
 name = "xlsxrefine-cli"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.78"
+rust-version = "1.85"
 description = "XlsxRefine AI CLI: inspect, clean, and format Excel workbooks with a reviewable AI plan"
 license = "MIT"
 authors = ["Xbibz Official"]
