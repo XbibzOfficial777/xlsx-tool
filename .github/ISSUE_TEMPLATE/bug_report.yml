@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a problem with XlsxRefine AI
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands or taps, in order. Attach a minimal synthetic workbook if possible — never a confidential file or API key.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: v0.1.0
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Linux CLI, macOS CLI, Windows CLI, Android]
+    validations:
+      required: true

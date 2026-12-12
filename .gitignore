@@ -1,0 +1,39 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Android / Gradle
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/android/app/build/
+/android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Generated native libraries (build with scripts/build-android-libs.sh)
+/android/app/src/main/jniLibs/**/*.so
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data and outputs
+*.db
+*.sqlite
+*.sqlite3
+*.bak.xlsx
+*.cleaned.xlsx
+usage.csv
+usage.json
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
