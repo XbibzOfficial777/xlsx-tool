@@ -1,7 +1,10 @@
 use super::*;
 pub fn request(c: &reqwest::Client, cfg: &Config) -> reqwest::RequestBuilder {
     c.post("https://openrouter.ai/api/v1/chat/completions")
-        .header("HTTP-Referer", "https://github.com/XbibzOfficial777/xlsx-tool")
+        .header(
+            "HTTP-Referer",
+            "https://github.com/XbibzOfficial777/xlsx-tool",
+        )
         .header("X-Title", "XlsxRefine-AI")
         .bearer_auth(&cfg.api_key)
 }
