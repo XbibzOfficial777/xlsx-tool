@@ -75,6 +75,19 @@ cargo run --release -p xlsxrefine-cli -- inspect examples/messy-sales.xlsx
 | NumbersStoredAsText       | 3     | ["E4","E6","E7"]      |
 ```
 
+More synthetic samples live in [`examples/`](examples/README.md), covering merged
+multi-row headers, mixed Indonesian/ISO dates, currency stored as text,
+duplicate business keys, and formula errors with footer totals:
+
+| Workbook | What it exercises |
+| --- | --- |
+| [`merged-sales-report.xlsx`](examples/merged-sales-report.xlsx) | Two-level merged headers, mixed dates, `Rp` text values, duplicate rows, error cells, footer total |
+| [`inventory-keys.xlsx`](examples/inventory-keys.xlsx) | Leading-zero SKUs, duplicate business keys, inconsistent casing |
+| [`attendance-dates.xlsx`](examples/attendance-dates.xlsx) | Indonesian and ISO dates in one column, NIK identifiers, error cell, footer total |
+
+Each file is synthetic and safe to commit. The expected inspect highlights are
+documented in [`examples/README.md`](examples/README.md) and enforced by tests.
+
 ### Clean a workbook with AI
 
 Configure a provider once (stored in `~/.config/xlsxrefine/config.toml` with `0600` permissions), or use an environment variable:

@@ -42,6 +42,18 @@ cargo run --release -p xlsxrefine-cli -- clean file.xlsx \
 cargo run --release -p xlsxrefine-cli -- clean file.xlsx --dry-run
 ```
 
+## Contoh workbook sintetis
+
+Folder [`examples/`](examples/README.md) berisi beberapa workbook kecil dengan
+data sintetis, aman untuk demo dan test:
+
+- `merged-sales-report.xlsx`: header multi-baris yang di-merge, campuran tanggal Indonesia/ISO, nilai `Rp` sebagai teks, baris duplikat, error formula, dan footer total.
+- `inventory-keys.xlsx`: SKU berawalan nol, duplikat business key, dan kapitalisasi tidak konsisten.
+- `attendance-dates.xlsx`: campuran tanggal Indonesia/ISO, NIK berawalan nol, error formula, dan footer total.
+
+Highlight hasil `inspect` untuk setiap file ada di
+[`examples/README.md`](examples/README.md).
+
 ## Android
 
 ```bash

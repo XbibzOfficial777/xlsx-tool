@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Additional synthetic example workbooks for merged multi-row headers, mixed Indonesian/ISO dates, currency stored as text, duplicate business keys, and formula errors with footer totals, plus documented expected `inspect` highlights and regression tests.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

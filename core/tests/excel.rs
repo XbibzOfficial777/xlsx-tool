@@ -197,3 +197,71 @@ fn excel_tracks_shifted_formulas_and_unparsed_values() {
     };
     assert!(preview(&book, &bad).is_err());
 }
+
+#[test]
+fn examples_cover_expected_inspect_highlights() {
+    fn sheet(path: &std::path::Path) -> serde_json::Value {
+        let profile = inspect(path).unwrap();
+        profile["sheets"][0].clone()
+    }
+    fn has_issue(sheet: &serde_json::Value, name: &str) -> bool {
+        sheet["issues"].get(name).is_some()
+    }
+    let examples = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../examples");
+
+    let sales = sheet(&examples.join("merged-sales-report.xlsx"));
+    assert_eq!(sales["header_rows"], json!([3, 4]));
+    assert_eq!(sales["footer_start_row"], 11);
+    let merged = sales["merged_ranges"].as_array().unwrap();
+    for range in ["D3:E3", "A1:H1"] {
+        assert!(
+            merged.iter().any(|value| value.as_str() == Some(range)),
+            "missing merged range {range}"
+        );
+    }
+    for issue in [
+        "MergedHeaderCells",
+        "MixedDateFormats",
+        "NumbersStoredAsText",
+        "DuplicateRows",
+        "FormulaErrors",
+        "InconsistentCasing",
+        "LeadingTrailingWhitespace",
+    ] {
+        assert!(has_issue(&sales, issue), "missing issue {issue}");
+    }
+    assert_eq!(sales["issues"]["MergedHeaderCells"][1][0], "D3:E3");
+    assert_eq!(sales["issues"]["DuplicateRows"][1][0], "8");
+    assert_eq!(sales["issues"]["FormulaErrors"][1], json!(["H7", "H8"]));
+    assert_eq!(
+        sales["issues"]["NumbersStoredAsText"][0],
+        json!(6),
+        "currency stored as text"
+    );
+
+    let inventory = sheet(&examples.join("inventory-keys.xlsx"));
+    assert_eq!(inventory["columns"][0]["header"], "SKU");
+    assert_eq!(inventory["header_row"], 3);
+    assert_eq!(inventory["footer_start_row"], 10);
+    for issue in ["DuplicateRows", "LeadingZeroRisk", "InconsistentCasing"] {
+        assert!(has_issue(&inventory, issue), "missing issue {issue}");
+    }
+    assert_eq!(inventory["issues"]["LeadingZeroRisk"][0], json!(6));
+
+    let attendance = sheet(&examples.join("attendance-dates.xlsx"));
+    assert_eq!(attendance["header_row"], 3);
+    assert_eq!(attendance["footer_start_row"], 10);
+    for issue in [
+        "MixedDateFormats",
+        "FormulaErrors",
+        "LeadingZeroRisk",
+        "InconsistentCasing",
+    ] {
+        assert!(has_issue(&attendance, issue), "missing issue {issue}");
+    }
+    assert_eq!(
+        attendance["issues"]["MixedDateFormats"][1],
+        json!(["C", "D"])
+    );
+    assert_eq!(attendance["issues"]["FormulaErrors"][1][0], "F7");
+}
